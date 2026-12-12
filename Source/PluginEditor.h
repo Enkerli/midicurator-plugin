@@ -4,6 +4,7 @@
 #include "../enkerli-juce/src/FileExport.h"
 #include "../enkerli-juce/src/FileImport.h"
 #include "BinaryDataWebUI.h"
+#include "SuiteLibrary.h"
 
 class MIDIcuratorEditor : public juce::AudioProcessorEditor,
                           private juce::Timer
@@ -26,6 +27,11 @@ public:
                   // WKWebView can't download/upload (TESTING.md) — native paths
                   { "enkerliSaveFile", [this] (const juce::var& v) { saveFile (v); } },
                   { "enkerliOpenFile", [this] (const juce::var& v) { openFile (v); } },
+                  // The suite's shared library folder, read-only (SuiteLibrary.h)
+                  { "suiteLibraryList", [this] (const juce::var&)
+                      { web.emit ("suiteLibrary", enkerli::suitelib::listing()); } },
+                  { "suiteLibraryLoad", [this] (const juce::var& v)
+                      { web.emit ("suiteLibraryItem", enkerli::suitelib::item (v.getProperty ("file", "").toString())); } },
               })
     {
         addAndMakeVisible (web);
