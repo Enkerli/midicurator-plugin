@@ -1,6 +1,6 @@
 #pragma once
 /*
- * The Enkerli suite library folder, read-only, for MIDIcurator's page.
+ * The Enkerli suite library folder, for MIDIcurator's page.
  *
  * Every desktop plugin of the suite keeps its saves in one shared folder,
  * one envelope file per item in items/ (music-suite docs/LIBRARY_SPEC.md §3).
@@ -12,13 +12,16 @@
  *   Windows  %APPDATA%\Enkerli\Library
  *   ENKERLI_LIBRARY_DIR, when set, wins.
  *
- * MIDIcurator only reads: nothing here creates, changes or removes a file.
+ * MIDIcurator reads every item and adds its own: save() writes one new
+ * file for an item the page made (app "midicurator"), and never replaces,
+ * changes or removes a file that is there.
  * On iPad the AUv3 sandbox has its own (empty) folder until an App Group
  * shares one between the suite's apps.
  *
  * The page asks with suiteLibraryList and suiteLibraryLoad {file}; the
  * answers are suiteLibrary {dir, items} and suiteLibraryItem {file, text}
- * or {file, error} (apps/MIDIcurator/src/lib/suite-library.ts).
+ * or {file, error}; suiteLibrarySave {file, text} answers suiteLibrarySaved
+ * {file, ok, error?} (apps/MIDIcurator/src/lib/suite-library.ts).
  */
 #include <juce_core/juce_core.h>
 
@@ -128,6 +131,42 @@ inline juce::var item (const juce::String& name)
         out->setProperty ("error", "the library has no " + name);
     else
         out->setProperty ("text", f.loadFileAsString());
+    return juce::var (out);
+}
+
+/**
+ * Writes a new item for the page: {file, ok, error?}. Only a library item
+ * that says MIDIcurator made it, under a safe name that isn't taken. The
+ * write goes to a temporary file first, so a half-written item never shows.
+ */
+inline juce::var save (const juce::String& name, const juce::String& body)
+{
+    auto* out = new juce::DynamicObject();
+    out->setProperty ("file", name);
+    const auto fail = [&] (const juce::String& why) { out->setProperty ("ok", false); out->setProperty ("error", why); return juce::var (out); };
+
+    if (! safeFileName (name))
+        return fail ("not a library file name");
+    const auto parsed = juce::JSON::parse (body);
+    if (text (parsed, "envelope") != "enkerli-library-item" || text (parsed, "app") != "midicurator")
+        return fail ("not a MIDIcurator library item");
+    const auto dir = itemsDir();
+    if (dir == juce::File())
+        return fail ("no home folder to keep the library in");
+    if (! dir.isDirectory() && ! dir.createDirectory().wasOk())
+        return fail ("couldn't make " + dir.getFullPathName());
+    const auto f = dir.getChildFile (name);
+    if (f.exists())
+        return fail ("the library already has " + name);
+    const auto tmp = dir.getChildFile ("." + name + ".part");
+    if (! tmp.replaceWithText (body, false, false, "\n"))
+        return fail ("couldn't write " + f.getFullPathName());
+    if (f.exists() || ! tmp.moveFileTo (f))
+    {
+        tmp.deleteFile();
+        return fail (f.exists() ? "the library already has " + name : "couldn't write " + f.getFullPathName());
+    }
+    out->setProperty ("ok", true);
     return juce::var (out);
 }
 

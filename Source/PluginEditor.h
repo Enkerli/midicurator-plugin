@@ -27,11 +27,14 @@ public:
                   // WKWebView can't download/upload (TESTING.md) — native paths
                   { "enkerliSaveFile", [this] (const juce::var& v) { saveFile (v); } },
                   { "enkerliOpenFile", [this] (const juce::var& v) { openFile (v); } },
-                  // The suite's shared library folder, read-only (SuiteLibrary.h)
+                  // The suite's shared library folder: read it, add new items (SuiteLibrary.h)
                   { "suiteLibraryList", [this] (const juce::var&)
                       { web.emit ("suiteLibrary", enkerli::suitelib::listing()); } },
                   { "suiteLibraryLoad", [this] (const juce::var& v)
                       { web.emit ("suiteLibraryItem", enkerli::suitelib::item (v.getProperty ("file", "").toString())); } },
+                  { "suiteLibrarySave", [this] (const juce::var& v)
+                      { web.emit ("suiteLibrarySaved", enkerli::suitelib::save (v.getProperty ("file", "").toString(),
+                                                                               v.getProperty ("text", "").toString())); } },
               })
     {
         addAndMakeVisible (web);
