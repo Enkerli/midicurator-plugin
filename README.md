@@ -1,6 +1,6 @@
 # MIDIcurator plugin
 
-The [music-suite](https://github.com/Enkerli/music-suite) MIDIcurator webapp
+The [mtilt-suite](https://github.com/Enkerli/mtilt-suite) MIDIcurator webapp
 (`apps/MIDIcurator`) as an aumi MIDI processor on the
 [enkerli-juce](https://github.com/Enkerli/enkerli-juce) foundation.
 
@@ -35,7 +35,7 @@ then real hosts on ≥2 iPads (see enkerli-juce/TESTING.md).
 
 ## Suite handoff
 
-This repo is part of the Enkerli music suite. For the whole-suite picture —
+This repo is part of the MTILT Suite. For the whole-suite picture —
 repo map, conventions (leftmost-LSB bit order, structural spelling),
 build/validation ladders, and open queues — start at the suite handoff:
-<https://github.com/Enkerli/music-suite/blob/main/HANDOFF.md>.
+<https://github.com/Enkerli/mtilt-suite/blob/main/HANDOFF.md>.
