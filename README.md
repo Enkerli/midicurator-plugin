@@ -24,7 +24,7 @@ Browser-only features (hidden in plugin mode): Apple Loops database
 ```sh
 git clone --recurse-submodules https://github.com/Enkerli/midicurator-plugin
 cd midicurator-plugin
-node WebUI/build.mjs       # regenerate the UI bundle (needs music-suite checkout)
+node WebUI/build.mjs       # regenerate the UI bundle (needs an mtilt-suite checkout beside this one)
 cmake -B build-macos -DCMAKE_BUILD_TYPE=Release && cmake --build build-macos -j 8
 cmake -B build-ios -G Xcode -DCMAKE_SYSTEM_NAME=iOS   # then build/sign in Xcode
 ```
