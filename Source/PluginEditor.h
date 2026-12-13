@@ -4,7 +4,7 @@
 #include "../enkerli-juce/src/FileExport.h"
 #include "../enkerli-juce/src/FileImport.h"
 #include "BinaryDataWebUI.h"
-#include "SuiteLibrary.h"
+#include "SuiteLibraryJuce.h"
 
 class MIDIcuratorEditor : public juce::AudioProcessorEditor,
                           private juce::Timer
@@ -27,14 +27,14 @@ public:
                   // WKWebView can't download/upload (TESTING.md) — native paths
                   { "enkerliSaveFile", [this] (const juce::var& v) { saveFile (v); } },
                   { "enkerliOpenFile", [this] (const juce::var& v) { openFile (v); } },
-                  // The suite's shared library folder: read it, add new items (SuiteLibrary.h)
-                  { "suiteLibraryList", [this] (const juce::var&)
-                      { web.emit ("suiteLibrary", enkerli::suitelib::listing()); } },
-                  { "suiteLibraryLoad", [this] (const juce::var& v)
-                      { web.emit ("suiteLibraryItem", enkerli::suitelib::item (v.getProperty ("file", "").toString())); } },
+                  // The suite's shared library folder: read it, add new items
+                  // (SuiteLibraryJuce.h, copied from music-suite packages/library/native)
+                  { "enkerliLibraryList", [this] (const juce::var& v)
+                      { web.emit ("enkerliLibrary", enkerli::suitejuce::listing (v)); } },
+                  { "enkerliLibraryLoad", [this] (const juce::var& v)
+                      { web.emit ("enkerliLibraryItem", enkerli::suitejuce::load (v)); } },
                   { "enkerliLibrarySave", [this] (const juce::var& v)
-                      { web.emit ("enkerliLibrarySaved", enkerli::suitelib::save (v.getProperty ("file", "").toString(),
-                                                                               v.getProperty ("text", "").toString())); } },
+                      { web.emit ("enkerliLibrarySaved", enkerli::suitejuce::save (v, "midicurator")); } },
               })
     {
         addAndMakeVisible (web);
