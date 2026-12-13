@@ -20,7 +20,7 @@
  *
  * The page asks with suiteLibraryList and suiteLibraryLoad {file}; the
  * answers are suiteLibrary {dir, items} and suiteLibraryItem {file, text}
- * or {file, error}; suiteLibrarySave {file, text} answers suiteLibrarySaved
+ * or {file, error}; enkerliLibrarySave {file, text} answers enkerliLibrarySaved
  * {file, ok, error?} (apps/MIDIcurator/src/lib/suite-library.ts).
  */
 #include <juce_core/juce_core.h>

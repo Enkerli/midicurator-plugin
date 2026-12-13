@@ -32,8 +32,8 @@ public:
                       { web.emit ("suiteLibrary", enkerli::suitelib::listing()); } },
                   { "suiteLibraryLoad", [this] (const juce::var& v)
                       { web.emit ("suiteLibraryItem", enkerli::suitelib::item (v.getProperty ("file", "").toString())); } },
-                  { "suiteLibrarySave", [this] (const juce::var& v)
-                      { web.emit ("suiteLibrarySaved", enkerli::suitelib::save (v.getProperty ("file", "").toString(),
+                  { "enkerliLibrarySave", [this] (const juce::var& v)
+                      { web.emit ("enkerliLibrarySaved", enkerli::suitelib::save (v.getProperty ("file", "").toString(),
                                                                                v.getProperty ("text", "").toString())); } },
               })
     {
