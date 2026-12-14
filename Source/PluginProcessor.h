@@ -2,6 +2,8 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "../enkerli-juce/src/MidiClipScheduler.h"
 #include "../enkerli-juce/src/TransportSnapshot.h"
+#include "SuiteLibraryJuce.h"
+#include "SuiteLibraryCloud.h"
 
 // MIDIcurator plugin — the clip-curation webapp as an aumi MIDI processor.
 // The WebView UI (the same web bundle as the browser app, in plugin mode)
@@ -16,6 +18,8 @@ public:
     MIDIcuratorProcessor()
         : juce::AudioProcessor (BusesProperties()) // MIDI effect: no audio buses
     {
+        enkerli::suitejuce::useAppGroup();   // iPad: the suite's shared library folder
+        enkerliSuiteLibraryUseICloud();      // and, in the app, the suite's iCloud folder
     }
 
     void prepareToPlay (double newSampleRate, int) override { sampleRate = newSampleRate; }
