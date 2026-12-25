@@ -33,6 +33,16 @@ cmake -B build-ios -G Xcode -DCMAKE_SYSTEM_NAME=iOS   # then build/sign in Xcode
 Validation ladder: `auval -v aumi Mcur Enke`, pluginval strictness 8,
 then real hosts on ≥2 iPads (see enkerli-juce/TESTING.md).
 
+## License
+
+The plugin's own code is public domain: CC0-1.0 ([LICENSE](LICENSE)), like
+the MIDIcurator app it wraps.
+The plugins and apps built from it also contain JUCE 9, which the suite
+uses under the AGPLv3 (so each such build as a whole is AGPLv3, with its
+source public), and other people's code under its own licences (the CLAP and VST3 SDKs, and what JUCE bundles). The suite's
+installers carry their notices in a `LICENCES.txt`; the suite-wide overview,
+public-domain material included, is at <https://mtilt.ca/doc.html?p=licences>.
+
 ## Suite handoff
 
 This repo is part of the MTILT Suite. For the whole-suite picture —
